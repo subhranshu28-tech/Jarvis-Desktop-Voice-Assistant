@@ -15,7 +15,7 @@ Jarvis listens to a spoken command, matches a handful of intents, and responds o
 - Greets you based on the time of day
 - Tells the current **time** and **date**
 - Summarizes a topic from **Wikipedia**
-- Plays a song from your local `Music` folder
+- Plays a random matching song from `~/Music` (`C:\Users\<you>\Music`)
 - Opens **YouTube** or **Google** in the browser
 - Takes a **screenshot** and saves it to `~/Pictures/screenshot.png`
 - Tells a random **programming joke** via `pyjokes`
@@ -66,7 +66,7 @@ Jarvis greets you and starts listening. Speak one of the commands below.
 | `time` | Reads the current time |
 | `date` | Reads the current date |
 | `wikipedia <topic>` | Speaks a two-sentence summary |
-| `play music <song>` | Plays a matching file from `Music/` |
+| `play music <song>` | Plays a matching file from `~/Music` |
 | `open youtube` | Opens YouTube |
 | `open google` | Opens Google |
 | `change your name` | Prompts for a new assistant name |
@@ -97,8 +97,8 @@ Jarvis-Desktop-Voice-Assistant/
 
 - **No wake word.** The assistant listens continuously after launch; there is no “Hey Jarvis” trigger.
 - **Internet required** for speech-to-text and Wikipedia; offline commands will not work.
-- **Windows-oriented.** `screenshot()` writes to `~\Pictures`, and shutdown/restart call Windows `shutdown` flags.
-- **Music matching is filename-based** in the `Music` directory; there is no streaming integration.
+- **Windows-oriented.** `screenshot()` writes to `~\Pictures`, `play_music()` uses `os.startfile` on `~\Music`, and shutdown/restart call Windows `shutdown` flags.
+- **Music matching is filename-based** in `~/Music`; there is no streaming integration.
 - **No automated tests.** It is a learning project, not a packaged assistant.
 - **Microphone permissions** must be granted to the terminal or Python process.
 
