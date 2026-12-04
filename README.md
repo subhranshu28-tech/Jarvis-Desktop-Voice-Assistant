@@ -1,127 +1,107 @@
-# Jarvis Desktop Voice Assistant🔥
+# Jarvis Desktop Voice Assistant
 
-<img src="https://giffiles.alphacoders.com/212/212508.gif" alt="">
+**A Python desktop voice assistant that handles everyday Windows tasks — time, Wikipedia, music, screenshots, jokes, and system shutdown — using speech recognition and text-to-speech.**
 
-**Have you ever wondered how cool it would be to have your own assistant? Imagine how easier it would be doing Wikipedia searches without opening web browsers, and performing many other daily tasks like playing music with the help of a single voice command, opening different browsers in just a voice command.**
+![Python](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-2ea44f)
 
-**This project is simple desktop voice assistant built with python named as “Jarvis Desktop Voice Assistant”. This project is fully completed and error free. It was compiled in VS Code Editor.**
+> This repository is a fork of [kishanrajput23/Jarvis-Desktop-Voice-Assistant](https://github.com/kishanrajput23/Jarvis-Desktop-Voice-Assistant), originally by **Kishan Kumar Rai** and released under the MIT License. The instructions below match the script in this fork.
 
-**🔸 Let's be honest, it's not as intelligent as in the movie, but it can do a lot of cool things and automate your daily tasks you do on your personal computers/laptops.**
+Jarvis listens to a spoken command, matches a handful of intents, and responds out loud. It is intentionally small: one Python script, a short requirements list, and no external services beyond Google's speech recognizer and Wikipedia.
 
-## 📌Built with
+## Features
 
-<code><img height="30" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/python/python.png"></code>
-
-## 📌Features
-
-It can do a lot of cool things, some of them being:
-
-- Greet user
-- Tell current time and date
-- Launch applications/softwares
-- Open any website
-- Tells about any person (via Wikipedia)
-- Can search anything on Google
-- Plays music
-- Take important note in text file
-- Can take screenshot and save it with custom filename
-- Can tell jokes
+- Greets you based on the time of day
+- Tells the current **time** and **date**
+- Summarizes a topic from **Wikipedia**
+- Plays a song from your local `Music` folder
+- Opens **YouTube** or **Google** in the browser
+- Takes a **screenshot** and saves it to `~/Pictures/screenshot.png`
+- Tells a random **programming joke** via `pyjokes`
+- Lets you **rename** the assistant; the name persists in `assistant_name.txt`
+- **Shuts down** or **restarts** the PC on command
+- Exits cleanly when you say “offline” or “exit”
 
 ## Requirements
 
-Python 3.6+
+- **Python 3.8+**
+- A working **microphone**
+- An internet connection for Google speech recognition and Wikipedia
+- **Windows** for the screenshot path and `shutdown` commands (the rest is largely cross-platform)
 
-## 📌Installation
+## Installation
 
-1. **Fork The Repository**
-   - Click the "Fork" button on the top right corner of the repository page.
+```bash
+git clone https://github.com/subhranshu28-tech/Jarvis-Desktop-Voice-Assistant.git
+cd Jarvis-Desktop-Voice-Assistant
 
-2. **Clone The Repository**
-   - Clone the forked repository to your local machine:
-     ```bash
-     git clone <URL>
-     cd Jarvis-Desktop-Voice-Assistant
-     ```
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
 
-3.  **Create and Activate a Virtual Environment**
-     - Create a virtual environment:
-     ```bash
-     python -m venv .venv
-     ```
-   - Activate the virtual environment:
-     - For Windows:
-       ```bash
-       .venv\Scripts\activate
-       ```
-     - For macOS/Linux:
-       ```bash
-       source .venv/bin/activate
-       ```
-   - This activates the virtual environment and should look like `(venv) directory/of/your/project>`
+pip install -r requirements.txt
+pip install pyaudio
+```
 
-4. **Install Requirements**
+`SpeechRecognition` uses PyAudio to read the microphone. If `pip install pyaudio` fails, install the matching wheel for your Python version or use your platform's package manager (for example `sudo apt install python3-pyaudio` on Debian/Ubuntu).
 
-   - Install all the requirements given in **[requirements.txt](https://github.com/kishanrajput23/Jarvis-Desktop-Voice-Assistant/blob/main/requirements.txt)** by running the command `pip install -r requirements.txt`
+## Run
 
-5. **Install PyAudio**  
-   - Follow the instructions given **[here](https://stackoverflow.com/questions/52283840/i-cant-install-pyaudio-on-windows-how-to-solve-error-microsoft-visual-c-14)**
+The script lives in the `Jarvis/` directory and uses relative paths, so run it from there:
 
-6. **Run the Assistant**
-  - Run the main script:
-    ```bash
-    python jarvis.py
-    ```
-  - Now Enjoy with your own assistant !!!!
+```bash
+cd Jarvis
+python jarvis.py
+```
 
-7. **Deactivate the Virtual Environment**
-   - After you're done, deactivate the virtual environment:
-     ```bash
-     deactivate
-     ```
+Jarvis greets you and starts listening. Speak one of the commands below.
 
-## 📌Contributing
+## Commands
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+| Say | Result |
+| --- | --- |
+| `time` | Reads the current time |
+| `date` | Reads the current date |
+| `wikipedia <topic>` | Speaks a two-sentence summary |
+| `play music <song>` | Plays a matching file from `Music/` |
+| `open youtube` | Opens YouTube |
+| `open google` | Opens Google |
+| `change your name` | Prompts for a new assistant name |
+| `screenshot` | Saves a screenshot to `~/Pictures/screenshot.png` |
+| `tell me a joke` | Tells a programming joke |
+| `shutdown` | Shuts down the machine |
+| `restart` | Restarts the machine |
+| `offline` / `exit` | Stops the assistant |
 
-## 📌Author
+Matching is substring-based, so keep commands short and close to the phrases above.
 
-👤 **Kishan Kumar Rai**
+## Project layout
 
-- Twitter: [@kishan_rajput23](https://twitter.com/kishan_rajput23)
-- Github: [@kishanrajput23](https://github.com/kishanrajput23)
-- LinkedIn: [@kishan-kumar-rai](https://linkedin.com/in/kishan-kumar-rai-23112000)
+```
+Jarvis-Desktop-Voice-Assistant/
+├── Jarvis/
+│   ├── jarvis.py          # The entire assistant
+│   ├── data.txt           # Scratch data
+│   └── README.md
+├── Images/                # Screenshots used by the original README
+├── Presentation/          # Original project presentation
+├── requirements.txt
+├── LICENSE                # MIT, Kishan Kumar Rai
+└── README.md
+```
 
-## 📌Show your support
+## Notes and limitations
 
-Please ⭐️ this repository if this project helped you!
+- **No wake word.** The assistant listens continuously after launch; there is no “Hey Jarvis” trigger.
+- **Internet required** for speech-to-text and Wikipedia; offline commands will not work.
+- **Windows-oriented.** `screenshot()` writes to `~\Pictures`, and shutdown/restart call Windows `shutdown` flags.
+- **Music matching is filename-based** in the `Music` directory; there is no streaming integration.
+- **No automated tests.** It is a learning project, not a packaged assistant.
+- **Microphone permissions** must be granted to the terminal or Python process.
 
-## 📌License
+## Credits and license
 
-This project is [MIT](https://choosealicense.com/licenses/mit/) licensed.
-
-## 📌Learning Resources to Extend This Project
-
-To build this project further and enhance its capabilities, a strong understanding of the following areas is recommended:
-
-### 🐍 Python Fundamentals
-Python is the core language behind this project. A solid grasp of syntax, control flow, functions, and error handling will help you modify and extend the assistant’s functionality.  
-👉 [Python Programming Course](https://www.mygreatlearning.com/academy/premium/master-python-programming)
-
-### 🎙️ Voice Processing & NLP
-Voice commands are processed using speech and text-based techniques. Understanding Natural Language Processing (NLP) concepts such as tokenization and text analysis can help improve voice interaction.  
-👉 [Introduction to NLP](https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-natural-language-processing)
-
-### 🤖 Intelligence & Generative AI
-Currently, the assistant follows predefined logic. By integrating Generative AI concepts, it can be enhanced into a conversational assistant capable of generating intelligent responses and performing web-based tasks.  
-👉 [Introduction to Generative AI](https://www.mygreatlearning.com/academy/premium/master-generative-ai)
-
-### 👁️ Computer Vision
-To make the assistant more advanced, computer vision can be introduced for features like face detection and gesture control. Learning image and video processing fundamentals is a good starting point.  
-👉 [Computer Vision Essentials](https://www.mygreatlearning.com/academy/learn-for-free/courses/computer-vision-essentials)
-
-### 📄 Related Reading
-For a conceptual overview of building voice assistants in Python, you can refer to this article: [CLICK HERE](https://www.mygreatlearning.com/blog/jarvis-desktop-assistant-python-project/)
-
----
-
-> *Some learning resources mentioned above are shared as part of an educational collaboration.*
+Original project by **Kishan Kumar Rai** ([@kishanrajput23](https://github.com/kishanrajput23)). This fork keeps the original [MIT License](LICENSE).
